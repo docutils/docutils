@@ -2924,21 +2924,20 @@ class LaTeXTranslator(writers.DoctreeTranslator):
         return level != 0
 
     def visit_reference(self, node):
-        # We need to escape #, \, and % if we use the URL in a command.
-        special_chars = {ord('#'): '\\#',
+        # We need to escape "\", (unbalanced) brackets, and (double) carets;
+        # for use inside other macros, "%" and "#" need escaping, too:
+        special_chars = {ord('\\'): '\\\\',
+                         ord('{'): '\\%7B',
+                         ord('}'): '\\%7D',
+                         ord('^'): '\\%5E',
+                         ord('#'): '\\#',
                          ord('%'): '\\%',
-                         ord('\\'): '\\\\',
                          }
         if not self.is_inline(node):
             self.out.append('\n')
         # external reference (URL)
         if 'refuri' in node:
             href = str(node['refuri']).translate(special_chars)
-            # problematic chars double caret and unbalanced braces:
-            if '^^' in href or self.has_unbalanced_braces(href):
-                self.error(
-                    f'External link "{href}" not supported by LaTeX.\n'
-                    ' (Must not contain "^^" or unbalanced braces.)')
             if node['refuri'] == node.astext():
                 self.out.append(r'\url{%s}' % href)
                 raise nodes.SkipNode

@@ -215,6 +215,8 @@ Release 1.0b1.dev (unpublished)
   - The "use_latex_citations" setting now defaults to True;
     the "legacy_column_widths_" setting now defaults to False.
   - New methods `visit_line_break()` and `depart_line_break()`.
+  - Escape "{", "}", "#" and "^" in external references instead of
+    reporting an error for problematic URIs.
 
 * docutils/writers/odf_odt/__init__.py
 

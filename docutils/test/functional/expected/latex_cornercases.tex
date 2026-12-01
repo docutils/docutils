@@ -51,22 +51,6 @@
   \fi
 }
 
-% admonition environment (specially marked topic)
-\ifdefined\DUadmonition
-\else % poor man's "provideenvironment"
-  \newbox{\DUadmonitionbox}
-  \newenvironment{DUadmonition}%
-    {\begin{center}
-       \begin{lrbox}{\DUadmonitionbox}
-         \begin{minipage}{0.9\linewidth}
-    }%
-    {    \end{minipage}
-       \end{lrbox}
-       \fbox{\usebox{\DUadmonitionbox}}
-     \end{center}
-    }
-\fi
-
 % custom inline roles: \DUrole{#1}{#2} tries \DUrole#1{#2}
 \providecommand*{\DUrole}[2]{%
   \ifcsname DUrole#1\endcsname%
@@ -106,22 +90,6 @@
   \newenvironment{DUlegend}{\small}{}
 \fi
 
-% line block environment
-\DUprovidelength{\DUlineblockindent}{2.5em}
-\ifdefined\DUlineblock
-\else
-  \newenvironment{DUlineblock}[1]{%
-    \list{}{\setlength{\partopsep}{\parskip}
-            \addtolength{\partopsep}{\baselineskip}
-            \setlength{\topsep}{0pt}
-            \setlength{\itemsep}{0.15\baselineskip}
-            \setlength{\parsep}{0pt}
-            \setlength{\leftmargin}{#1}}
-    \raggedright
-  }
-  {\endlist}
-\fi
-
 % list of command line options
 \providecommand*{\DUoptionlistlabel}[1]{\bfseries #1 \hfill}
 \DUprovidelength{\DUoptionlistindent}{3cm}
@@ -154,8 +122,7 @@
 % hyperlinks:
 \ifdefined\hypersetup
 \else
-  \usepackage[hyperfootnotes=false,
-              colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+  \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
   \usepackage{bookmark}
   \urlstyle{same} % normal text font (alternatives: tt, rm, sf)
 \fi
@@ -1060,75 +1027,30 @@ Long URLs should be wrapped in the PDF. This can be achieved with the
 \begin{description}
 \item[{Example:}] 
 a long URL that should wrap in the output
-\url{https://docutils.sourceforge.io/docs/user/latex.html\#id79}
+\url{https://docutils.sourceforge.io/docs/user/latex.html\#hyperlinks}
 \end{description}
 
-If the argument contains any \textquotedbl{}\%\textquotedbl{}, \textquotedbl{}\#\textquotedbl{}, or \textquotedbl{}\textasciicircum{}\textasciicircum{}\textquotedbl{}, or ends with \texttt{\textbackslash{}}, it can't
-be used in the argument to another command. The argument must not contain
-unbalanced braces.
+Inside a \texttt{\textbackslash{}href} or \texttt{\textbackslash{}url} command, most characters are handled as
+literals but backslash, double circumflex and unbalanced braces must be
+escaped.  With \texttt{\textbackslash{}href} or \texttt{\textbackslash{}url} nested inside another command, also
+\textquotedbl{}\#\textquotedbl{} and \textquotedbl{}\%\textquotedbl{} need escaping.
 
-The characters \textasciicircum{}, \{, \}, and \texttt{\textbackslash{}} are invalid in a \textquotedbl{}http:\textquotedbl{} or \textquotedbl{}ftp:\textquotedbl{} URL
-and not recognized as part of it:
-
-\begin{DUlineblock}{0em}
-\item[] \url{http://www.example.org}/strange\textasciicircum{}\textasciicircum{}name
-\item[] \url{http://www.example.org}\textbackslash{}using\textbackslash{}DOS\textbackslash{}paths\textbackslash{}
-\item[] \url{http://www.example.org/XML}/strange\{n\}ame
-\end{DUlineblock}
-
-They can, however be used in paths and/or filenames.
-
-Handling by the LaTeX writer:
-
-\begin{itemize}
-\item \texttt{\#}, \texttt{\textbackslash{}} and \texttt{\%} are escaped:
-
-\begin{DUlineblock}{0em}
-\item[] \href{http://www.w3.org/XML/Schema\#dev}{URL with \#}
-\url{http://www.w3.org/XML/Schema\#dev}
-\item[] \href{http://www.w3.org/XML/Schema\%dev}{URL with \%}
-\url{http://example.org/Schema\%dev}
-\item[] \href{A:DOS\\path\\}{file with DOS path} \url{A:DOS\\path\\}
-\end{DUlineblock}
-
-\begin{DUclass}{note}
-\begin{DUadmonition}
-\DUtitle{Note}
-
-These URLs are typeset inside a LaTeX command without error.
-
-\begin{DUlineblock}{0em}
-\item[] \url{http://www.w3.org/XML/Schema\#dev}
-\item[] \url{http://example.org/Schema\%dev}
-\item[] \url{A:DOS\\path\\}
-\end{DUlineblock}
-\end{DUadmonition}
-\end{DUclass}
-\end{itemize}
-
-\begin{itemize}
-\item \texttt{\textasciicircum{}\textasciicircum{}} LaTeX's special syntax for characters results in \textquotedbl{}strange\textquotedbl{} replacements
-(both with \texttt{\textbackslash{}href} and \texttt{\textbackslash{}url}). The writer emits a warning.
-
-\href{../strange^^name}{file with \textasciicircum{}\textasciicircum{}}:
-\url{../strange^^name}
-
-\item Unbalanced braces, \{ or \}, will fail (both with \texttt{\textbackslash{}href} and \texttt{\textbackslash{}url}):
-
-\begin{quote}
-\begin{alltt}
-`file with \{ <../strange\{name>`__
-`<../strange\{name>`__
-\end{alltt}
-\end{quote}
-
-while balanced braces are suported:
-
-\begin{DUlineblock}{0em}
-\item[] \url{../strange{n}ame}
-\item[] \url{../st{r}ange{n}ame}
-\item[] \url{../{st{r}ange{n}ame}}
-\end{DUlineblock}
-\end{itemize}
+\begin{description}
+\item[{Example:}] 
+URIs containing special characters as references in a footnote%
+\footnote{%
+  \href{http:example.org/special\#char}{\#}
+  \href{http:example.org/special$char}{\$}
+  \href{http:example.org/special\%25char}{\%}
+  \href{http:example.org/special&char}{\&}
+  \href{http:example.org/special~char}{\textasciitilde{}}
+  \href{http:example.org/special_char}{\_}
+  \href{http:example.org/special\%5Echar}{\textasciicircum{}}
+  \href{http:example.org/special\\char}{}
+  \href{http:example.org/special\%7Bchar}{\{}
+  \href{http:example.org/special\%7Dchar}{\}}
+}.
+The LaTeX writer escapes \texttt{\textbackslash{}}, \texttt{\{}, \texttt{\}}, \texttt{\textasciicircum{}}, \texttt{\#}, and \texttt{\%}.
+\end{description}
 
 \end{document}

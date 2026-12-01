@@ -7,56 +7,25 @@ Long URLs should be wrapped in the PDF. This can be achieved with the
 
 Example:
   a long URL that should wrap in the output
-  https://docutils.sourceforge.io/docs/user/latex.html#id79
+  https://docutils.sourceforge.io/docs/user/latex.html#hyperlinks
 
+Inside a ``\href`` or ``\url`` command, most characters are handled as
+literals but backslash, double circumflex and unbalanced braces must be
+escaped.  With ``\href`` or ``\url`` nested inside another command, also
+"#" and "%" need escaping.
 
-If the argument contains any "%", "#", or "^^", or ends with ``\``, it can't
-be used in the argument to another command. The argument must not contain
-unbalanced braces.
+Example:
+  URIs containing special characters as references in a footnote [#]_.
+  The LaTeX writer escapes ``\``, ``{``, ``}``, ``^``, ``#``, and ``%``.
 
-The characters ^, {, }, and ``\`` are invalid in a "http:" or "ftp:" URL
-and not recognized as part of it:
-
-| http://www.example.org/strange^^name
-| http://www.example.org\\using\\DOS\\paths\\
-| http://www.example.org/XML/strange{n}ame
-
-They can, however be used in paths and/or filenames.
-
-Handling by the LaTeX writer:
-
-* ``#``, ``\`` and ``%`` are escaped:
-
-  | `URL with # <http://www.w3.org/XML/Schema#dev>`__
-    http://www.w3.org/XML/Schema#dev
-  | `URL with % <http://www.w3.org/XML/Schema%dev>`__
-    http://example.org/Schema%dev
-  | `file with DOS path`__ `A:DOS\\path\\`__
-
-  .. note:: These URLs are typeset inside a LaTeX command without error.
-
-    | http://www.w3.org/XML/Schema#dev
-    | http://example.org/Schema%dev
-    | `A:DOS\\path\\`__
-
-__
-__
-__ A:DOS\\path\\
-
-
-* ``^^`` LaTeX's special syntax for characters results in "strange" replacements
-  (both with ``\href`` and ``\url``). The writer emits a warning.
-
-  `file with ^^ <../strange^^name>`__:
-  `<../strange^^name>`__
-
-* Unbalanced braces, { or }, will fail (both with ``\href`` and ``\url``)::
-
-    `file with { <../strange{name>`__
-    `<../strange{name>`__
-
-  while balanced braces are suported:
-
-  | `<../strange{n}ame>`__
-  | `<../st{r}ange{n}ame>`__
-  | `<../{st{r}ange{n}ame}>`__
+.. [#]
+  `# <http:example.org/special#char>`__
+  `$ <http:example.org/special$char>`__
+  `% <http:example.org/special%25char>`__
+  `& <http:example.org/special&char>`__
+  `~ <http:example.org/special~char>`__
+  `_ <http:example.org/special_char>`__
+  `^ <http:example.org/special^char>`__
+  `\ <http:example.org/special\\char>`__
+  `{ <http:example.org/special{char>`__
+  `} <http:example.org/special}char>`__
