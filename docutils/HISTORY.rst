@@ -13,7 +13,6 @@
 
 .. contents::
 
-
 Release 1.0b1.dev (unpublished)
 ===============================
 
@@ -237,6 +236,20 @@ Release 1.0b1.dev (unpublished)
     SAX parser used to check raw XML content.  Fixes bug #521.
   - Add the "proportional unit" ``*`` to "colwidth_" attribute values
     (to comply with with the CALS `Exchange Table Model`).
+
+
+Release 0.23.1.rc0 (2026-11-26)
+===============================
+
+* docutils/writers/_html_base.py
+
+  - Encode "alt" text if an image is inserted as <video> or <object>.
+
+* docutils/writers/html4css1/__init__.py
+
+  - Support extension "ogv" for video/ogg files.
+  - Encode "alt" text if an image is inserted as <object>.
+    Fixes vulnerability reported by Zachariah Mithani.
 
 
 Release 0.23 (2026-05-27)
