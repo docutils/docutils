@@ -238,8 +238,8 @@ Release 1.0b1.dev (unpublished)
     (to comply with with the CALS `Exchange Table Model`).
 
 
-Release 0.23.1.rc0 (2026-11-26)
-===============================
+Release 0.23.1 (2026-11-26)
+===========================
 
 * docutils/writers/_html_base.py
 
@@ -251,6 +251,11 @@ Release 0.23.1.rc0 (2026-11-26)
 
   - Support extension "ogv" for video/ogg files.
   - Encode "alt" text if an image is inserted as <object>.
+    Fixes vulnerability reported by Zachariah Mithani.
+
+* docutils/writers/latex2e/__init__.py
+
+  - Report error for image URIs containing unbalanced braces, "^^", or "\".
     Fixes vulnerability reported by Zachariah Mithani.
 
 * docutils/writers/odf_odt/__init__.py

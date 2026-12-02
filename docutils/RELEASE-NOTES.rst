@@ -317,6 +317,12 @@ Bugfixes and improvements (see HISTORY_).
 .. _SOURCE_DATE_EPOCH: https://reproducible-builds.org/docs/source-date-epoch/
 
 
+Release 0.23.1 (2026-11-26)
+===========================
+
+Bugfix release, see HISTORY_.
+
+
 Release 0.23 (2026-05-27)
 =========================
 
