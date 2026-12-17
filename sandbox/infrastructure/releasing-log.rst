@@ -9,6 +9,64 @@
 
 Notes on what happend while releasing.
 
+Release 0.23.1 (2026-12-01)
+===========================
+
+The code/branch is already in the repository, so
+
+* checkout::
+
+    svn.code.sf.net/p/docutils/code/branches/0.23.1 du-0231
+
+* build wheel and source of docutils::
+
+    python3.14 -m build
+
+* test tgz and wheel in local venv
+* tagging is not required it is already a branch
+* upload to pypi
+* remove wheels from cache::
+
+    find .cache/pip/wheels -name docutils\*whl
+
+* test wheel from pypi, ignore missing HISTORY.rst
+* test src.tgz from pypi, ignore missing HISTORY::
+
+    pip install --no-binary docutils docutils
+
+* upload source and generated html to sf-htdocs/#.# ::
+
+    mkdir tmp1
+    cd tmp1
+    tar xzvf ../dist/docutils-0.23.1.tar.gz
+    cd docutils-0.23.1/
+    python3 tools/buildhtml.py .
+
+  python3 because python is managed from OS.
+
+  cleanup did not find anything::
+
+    find . -name \*.pyc -exec rm -v {} \;
+    find . -name __pycache__ -exec rmdir -v {} \;
+
+  upload ::
+
+    rsync -e ssh -r -t ./ web.sourceforge.net:/home/project-web/docutils/htdocs/0.23.1
+
+* Check https://docutils.sourceforge.io/0.23.1/
+
+  does not work ``nginx reports 404``.
+* Check web/index.rst for necessary corrections.
+
+* Release to sourceforge.
+
+  - Upload docutils-0.23.1.tar.gz and release notes to sourceforge.
+  - Section 0.23.1 from HISTORY.rst in the branch to RELEASE_NOTES.rst 
+    and upload as README.rst.
+  - Select docutils-0.23.1.tar.gz as default for all OS.
+
+notifications will be done by later
+
 
 Release 0.23 (2026-05-27)
 =========================
