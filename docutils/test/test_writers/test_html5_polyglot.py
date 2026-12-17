@@ -681,6 +681,16 @@ f"""\
 """,
 ],
 ["""\
+.. image:: strange<path>&"name".mp4
+   :height: 150
+""",
+"""\
+<video height="150" src="strange&lt;path&gt;&amp;&quot;name&quot;.mp4" title="strange&lt;path&gt;&amp;&quot;name&quot;.mp4">
+<a href="strange&lt;path&gt;&amp;&quot;name&quot;.mp4">strange&lt;path&gt;&amp;&quot;name&quot;.mp4</a>
+</video>
+""",
+],
+["""\
 .. image:: https://dummy.png
    :scale: 100%
    :loading: embed

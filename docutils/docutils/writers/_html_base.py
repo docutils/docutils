@@ -833,8 +833,7 @@ class HTMLTranslator(writers.DoctreeTranslator):
                                            style=f'width: {colwidth:.1%}'))
         self.body.append('</colgroup>\n')
 
-    def visit_comment(self, node,
-                      sub=re.compile('-(?=-)').sub):
+    def visit_comment(self, node, sub=re.compile('-(?=-)').sub):
         """Escape double-dashes in comment text."""
         self.body.append('<!-- %s -->\n' % sub('- ', node.astext()))
         # Content already processed:
@@ -1206,7 +1205,7 @@ class HTMLTranslator(writers.DoctreeTranslator):
                 node['classes'].remove('controls')
                 atts['controls'] = 'controls'
             element = (self.starttag(node, "video", suffix, src=uri, **atts)
-                       + f'<a href="{node["uri"]}">{self.encode(alt)}'
+                       + f'<a href="{self.encode(uri)}">{self.encode(alt)}'
                        + f'</a>{suffix}</video>{suffix}')
         elif mimetype == 'application/x-shockwave-flash':
             atts['type'] = mimetype

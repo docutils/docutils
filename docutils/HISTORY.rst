@@ -238,6 +238,15 @@ Release 1.0b1.dev (unpublished)
     (to comply with with the CALS `Exchange Table Model`).
 
 
+Release 0.23.2 (2026-12-17)
+===========================
+
+* docutils/writers/_html_base.py
+
+  - Encode fallback URI if an image is inserted as <video>.
+    Fixes vulnerability reported by Whitefield Chartier.
+
+
 Release 0.23.1 (2026-11-26)
 ===========================
 
