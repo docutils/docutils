@@ -21,10 +21,10 @@
 </div>
 <div class="system-message">
 <p class="system-message-title">System Message: WARNING/2 (<tt class="docutils">functional/input/dangerous.rst</tt>, line 4)</p>
-<p>&quot;raw&quot; directive disabled.</p>
+<p>&quot;include&quot; directive disabled.</p>
 <pre class="literal-block">
-.. raw:: html
-   :file: /etc/passwd
+.. include:: innocent.txt
+   :parser: parser.module.with.side.effects
 </pre>
 </div>
 <div class="system-message">
@@ -32,11 +32,19 @@
 <p>&quot;raw&quot; directive disabled.</p>
 <pre class="literal-block">
 .. raw:: html
-   :url: file:///etc/passwd
+   :file: /etc/passwd
 </pre>
 </div>
 <div class="system-message">
 <p class="system-message-title">System Message: WARNING/2 (<tt class="docutils">functional/input/dangerous.rst</tt>, line 8)</p>
+<p>&quot;raw&quot; directive disabled.</p>
+<pre class="literal-block">
+.. raw:: html
+   :url: file:///etc/passwd
+</pre>
+</div>
+<div class="system-message">
+<p class="system-message-title">System Message: WARNING/2 (<tt class="docutils">functional/input/dangerous.rst</tt>, line 10)</p>
 <p>&quot;raw&quot; directive disabled.</p>
 <pre class="literal-block">
 .. raw:: html
@@ -47,14 +55,14 @@
 </pre>
 </div>
 <div class="system-message">
-<p class="system-message-title">System Message: WARNING/2 (<tt class="docutils">functional/input/dangerous.rst</tt>, line 13)</p>
+<p class="system-message-title">System Message: WARNING/2 (<tt class="docutils">functional/input/dangerous.rst</tt>, line 15)</p>
 <p>File and URL access deactivated; ignoring &quot;csv-table&quot; directive.</p>
 <pre class="literal-block">
 .. csv-table:: :file: /etc/passwd
 </pre>
 </div>
 <div class="system-message">
-<p class="system-message-title">System Message: WARNING/2 (<tt class="docutils">functional/input/dangerous.rst</tt>, line 14)</p>
+<p class="system-message-title">System Message: WARNING/2 (<tt class="docutils">functional/input/dangerous.rst</tt>, line 16)</p>
 <p>File and URL access deactivated; ignoring &quot;csv-table&quot; directive.</p>
 <pre class="literal-block">
 .. csv-table:: :url: file:///etc/passwd

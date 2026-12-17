@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.request import urlopen
 from urllib.error import URLError
 
-from docutils import frontend, io, nodes, statemachine, utils
+from docutils import frontend, io, nodes, parsers, statemachine, utils
 from docutils.parsers.rst import Directive, convert_directive_function
 from docutils.parsers.rst import directives, roles, states
 from docutils.transforms import misc
@@ -60,7 +60,7 @@ class Include(Directive):
     option_spec = {'literal': directives.flag,
                    'code': directives.unchanged,
                    'encoding': directives.encoding,
-                   'parser': directives.parser_name,
+                   'parser': directives.unchanged_required,
                    'tab-width': int,
                    'start-line': int,
                    'end-line': int,
@@ -225,7 +225,16 @@ class Include(Directive):
 
         Provisional.
         """
-        parser = self.options['parser']()
+        parser_name = self.options['parser']
+        try:
+            parser_class = parsers.get_parser_class(parser_name)
+        except ImportError as err:
+            raise self.error(
+                f'Error in "{self.name}" directive:\ninvalid option value: '
+                f'(option: "parser"; value: "{parser_name}")\n'
+                f'{err}.') from err
+        parser = parser_class()
+
         settings = frontend.get_default_settings(parser)
         # update with current document settings
         for k, v in self.settings.__dict__.items():

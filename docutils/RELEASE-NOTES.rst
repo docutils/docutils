@@ -169,6 +169,9 @@ Removals
 * Remove `parsers.rst.states.Struct` (obsoleted by `types.SimpleNamespace`)
   in Docutils 2.0.
 
+* Remove `parsers.rst.directives.parser_name()` (deprecated since
+  Docutils 1.0.) in Docutils 2.0.
+
 * Remove the "match_titles" argument of
   `parsers.rst.states.RSTState.nested_list_parse()` (ignored since
   Docutils 1.0.) in Docutils 2.0.

@@ -290,7 +290,7 @@ f"""\
     <system_message level="3" line="3" source="test data" type="ERROR">
         <paragraph>
             Error in "include" directive:
-            invalid option value: (option: "parser"; value: \'sillyformat\')
+            invalid option value: (option: "parser"; value: "sillyformat")
             Parser "sillyformat" not found. No module named 'sillyformat'.
         <literal_block xml:space="preserve">
             .. include:: {include1}

@@ -13,6 +13,7 @@ __docformat__ = 'reStructuredText'
 import re
 import codecs
 from importlib import import_module
+import warnings
 
 from docutils import nodes, parsers
 from docutils.utils import split_escaped_whitespace, escape2null
@@ -470,14 +471,19 @@ def value_or(values: Container[str], other: Callable) -> Callable:
     return one_or_other
 
 
-def parser_name(argument: str|None) -> type[parsers.Parser]:
+def parser_name(argument: str|None) -> type[parsers.Parser] | None:
     """
     Return a docutils parser whose name matches the argument.
     (Directive option conversion function.)
 
     Return `None`, if the argument evaluates to `False`.
     Raise `ValueError` if importing the parser module fails.
+
+    Deprecated. Will be removed in Python 2.0.
     """
+    warnings.warn('The rst.directives.parser_name() function is deprecated'
+                  ' and will be removed in Docutils 2.0.',
+                  DeprecationWarning, stacklevel=2)
     if not argument:
         return None
     try:

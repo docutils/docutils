@@ -1,6 +1,8 @@
 Potentially dangerous features (security holes):
 
 .. include:: /etc/passwd
+.. include:: innocent.txt
+   :parser: parser.module.with.side.effects
 .. raw:: html
    :file: /etc/passwd
 .. raw:: html

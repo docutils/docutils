@@ -241,6 +241,11 @@ Release 1.0b1.dev (unpublished)
 Release 0.23.2 (2026-12-17)
 ===========================
 
+* docutils/parsers/rst/directives/misc.py
+
+  - The "include" directive now checks the "file_insertion_enabled"
+    setting before importing a custom parser module.
+
 * docutils/writers/_html_base.py
 
   - Encode fallback URI if an image is inserted as <video>.
