@@ -76,6 +76,8 @@ Release 1.0b1.dev (unpublished)
 
   - Remove `recommonmark` from `PARSER_ALIASES`.
   - Rename command line option ``--matching-ids`` to ``--lazy-ids``.
+  - `get_parser_class()` now checks if the returned class is derived
+    from `docutils.parsers.Parser`.
 
 * docutils/parsers/commonmark_wrapper.py
 
@@ -129,6 +131,12 @@ Release 1.0b1.dev (unpublished)
   - Drop ``.html`` file extension from the RFC URL template
     `Inliner.rfc_url`; add a slash instead.
 
+
+* docutils/readers/__init__.py
+
+  - `get_reader_class()` now checks if the returned class is derived
+    from `docutils.readers.Reader`.
+
 * docutils/readers/standalone.py
 
   - Update `Reader.get_transforms()` to load the three transforms
@@ -176,6 +184,11 @@ Release 1.0b1.dev (unpublished)
 * docutils/utils/__init__.py
 
   - Remove `decode_path()` and `get_stylesheet_reference()`.
+
+* docutils/writers/__init__.py
+
+  - `get_writer_class()` now checks if the returned class is derived
+    from `docutils.writers.Writer`.
 
 * docutils/writers/_html_base.py
 

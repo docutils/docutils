@@ -274,4 +274,10 @@ def get_writer_class(writer_name: str) -> type[Writer]:
             module = importlib.import_module(name)
         except ImportError as err:
             raise ImportError(f'Writer "{writer_name}" not found. {err}')
+    try:
+        if not issubclass(module.Writer, Writer):
+            raise ImportError(
+                f'"{module.__name__}.Writer" is no Docutils writer.')
+    except AttributeError:
+        raise ImportError(f'Module "{module}" does not define a "Writer".')
     return module.Writer

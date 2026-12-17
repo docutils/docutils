@@ -19,6 +19,7 @@ DOCUTILS_ROOT = Path(__file__).resolve().parents[2]
 if str(DOCUTILS_ROOT) not in sys.path:
     sys.path.insert(0, str(DOCUTILS_ROOT))
 
+from docutils import parsers                   # noqa: E402
 from docutils.core import publish_string       # noqa: E402
 from docutils.parsers import get_parser_class  # noqa: E402
 try:
@@ -30,24 +31,30 @@ except ImportError:
 class GetParserClassTestCase(unittest.TestCase):
 
     def test_registered_parsers(self):
-        get_parser_class('null')
-        get_parser_class('rst')
-        get_parser_class('docutils_xml')
-        # raises ImportError on failure
+        self.assertEqual(get_parser_class('null'), parsers.null.Parser)
+        self.assertEqual(get_parser_class('rst'), parsers.rst.Parser)
+        self.assertEqual(get_parser_class('docutils_xml'),
+                         parsers.docutils_xml.Parser)
 
     def test_registered_parsers_case_folding(self):
+        self.assertEqual(get_parser_class('reStructuredText'),
+                         parsers.rst.Parser)
         get_parser_class('reStructuredText')
-        get_parser_class('XML')
-        # raises ImportError on failure
+        self.assertEqual(get_parser_class('XML'), parsers.docutils_xml.Parser)
 
     def test_bogus_parser(self):
-        with self.assertRaises(ImportError):
+        with self.assertRaisesRegex(ImportError, "No module named 'nope'"):
             get_parser_class('nope')
+
+    def test_broken_parser(self):
+        # requires local-broken-components.py in "test root" directory
+        with self.assertRaisesRegex(ImportError, ' is no Docutils parser.'):
+            get_parser_class('test.local-broken-components')
 
     def test_local_parser(self):
         # requires local-parser.py in "test root" directory
-        get_parser_class('test.local-parser')
-        # raises ImportError on failure
+        parser_class = get_parser_class('test.local-parser')
+        self.assertEqual(parser_class.supported, ('dummy', ))
 
 
 @unittest.skipUnless(md_parser_class is None, '"myst" module found.')

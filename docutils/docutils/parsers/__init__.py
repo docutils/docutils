@@ -117,4 +117,10 @@ def get_parser_class(parser_name: str) -> type[Parser]:
         module = importlib.import_module(PARSER_ALIASES.get(name, name))
     except ImportError as err:
         raise ImportError(f'Parser "{parser_name}" not found. {err}') from err
+    try:
+        if not issubclass(module.Parser, Parser):
+            raise ImportError(
+                f'"{module.__name__}.Parser" is no Docutils parser.')
+    except AttributeError:
+        raise ImportError(f'Module "{module}" does not define a "Parser".')
     return module.Parser

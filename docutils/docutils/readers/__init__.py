@@ -132,4 +132,10 @@ def get_reader_class(reader_name: str) -> type[Reader]:
             module = importlib.import_module(name)
         except ImportError as err:
             raise ImportError(f'Reader "{reader_name}" not found.') from err
+    try:
+        if not issubclass(module.Reader, Reader):
+            raise ImportError(
+                f'"{module.__name__}.Reader" is no Docutils reader.')
+    except AttributeError:
+        raise ImportError(f'Module "{module}" does not define a "Reader".')
     return module.Reader

@@ -20,6 +20,7 @@ if str(DOCUTILS_ROOT) not in sys.path:
     sys.path.insert(0, str(DOCUTILS_ROOT))
 
 from docutils import parsers, readers  # noqa: E402
+from docutils.readers import get_reader_class  # noqa: E402
 
 
 class ReaderTests(unittest.TestCase):
@@ -61,16 +62,22 @@ class ReaderTests(unittest.TestCase):
 class GetReaderClassTestCase(unittest.TestCase):
 
     def test_registered_reader(self):
-        reader_class = readers.get_reader_class('pep')
-        self.assertEqual(reader_class, readers.pep.Reader)
+        self.assertEqual(get_reader_class('standalone'),
+                         readers.standalone.Reader)
+        self.assertEqual(get_reader_class('pep'), readers.pep.Reader)
 
     def test_bogus_reader(self):
-        with self.assertRaises(ImportError):
-            readers.get_reader_class('nope')
+        with self.assertRaisesRegex(ImportError, 'Reader "nope" not found.'):
+            get_reader_class('nope')
+
+    def test_broken_reader(self):
+        # requires local-broken-components.py in "test root" directory
+        with self.assertRaisesRegex(ImportError, ' is no Docutils reader.'):
+            get_reader_class('test.local-broken-components')
 
     def test_local_reader(self):
         # requires local-reader.py in `test` package
-        reader_class = readers.get_reader_class('test.local-reader')
+        reader_class = get_reader_class('test.local-reader')
         self.assertEqual(reader_class.supported, ('dummy', ))
 
 
