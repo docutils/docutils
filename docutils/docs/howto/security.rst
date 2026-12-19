@@ -63,9 +63,16 @@ These directives are:
 * "csv-table_", through its ``:file:`` and ``:url:`` options,
 * "image_" through its ``:loading:`` option.
 
+It is recommended to run the Docutils processing workflow inside a
+sandboxed environment or unprivileged container with restricted
+filesystem access to prevent local file exposure.
 The "include_" directive and the other directives' file insertion
 features can be disabled by setting "file_insertion_enabled_" to
-"false__".
+"false__". [#image-embedding-bug]_
+
+.. [#image-embedding-bug] In Docutils < 0.23.1, image embedding by the
+   HTML5 and ODT writers did not check the file_insertion_enabled_
+   setting (CVE-2026-144965).
 
 __ ../user/config.html#configuration-file-syntax
 .. _reStructuredText directives: ../ref/rst/directives.html
@@ -77,7 +84,10 @@ __ ../user/config.html#configuration-file-syntax
 .. _file_insertion_enabled: ../user/config.html#file-insertion-enabled
 
 
-Raw HTML Insertion
+.. _raw Code insertion:
+.. _raw HTML insertion:
+
+Raw Code Insertion
 ------------------
 
 Content of the "raw_" directive is passed untouched to the Writer.
@@ -87,11 +97,27 @@ This can be abused to bypass site features or insert malicious
 script code into a web page.
 
 A web-secure Writer must ignore or sanitize "raw" content.
+Docutils' HTML writers (except the `S5` writer) generate static HTML, so
+javascript can be disabled or <script> and <svg> elements be removed from
+the generated document without loss of functionality.
 Alternatively, the "raw" directive can be disabled by setting
 "raw_enabled_" to "false".
+[#html-raw-bug]_ [#latex-raw-bug]_ [#html-image-uri-bug]_
+
+.. [#html-raw-bug] In Docutils < 0.23.1, the HTML writers inserted the
+   "alt" text for some image formats as raw HTML (CVE-2026-144966).
+
+.. [#latex-raw-bug] In Docutils < 0.23.1, the LaTeX writers did not check
+   image URIs for special characters allowing injection of raw LaTeX
+   (CVE-2026-144963).
+
+.. [#html-image-uri-bug] In Docutils < 0.23.2, the HTML5 writer does not
+   encode the URI in video fallback links, allowing injection of raw HTML.
+
 
 .. _raw_enabled: ../user/config.html#raw-enabled
 .. _format: ../ref/doctree.html#format
+
 
 CPU and memory utilization
 --------------------------
@@ -106,6 +132,20 @@ untrusted input. In addition, the "line_length_limit_" can be
 adapted.
 
 .. _line_length_limit: ../user/config.html#line-length-limit
+
+
+Asynchronous use
+----------------
+
+Docutils `does not support asynchronous use`__.
+
+For historic reasons, the rST parser stores some data in module-level
+dictionaries, which is not thread-safe. As a consequence, e.g.,
+`document-defined roles`_ can leak to another document.
+
+It is recommended to use a separate Docutils process for each document
+
+__ https://sourceforge.net/p/docutils/feature-requests/71/
 
 
 Securing Docutils
@@ -183,7 +223,7 @@ Version Applicability
 =====================
 
 The "file_insertion_enabled_" and "raw_enabled_" settings were added
-to Docutils 0.3.9; previous versions will ignore these settings.
+to Docutils 0.3.9; previous versions ignore these settings.
 
 A bug existed in the configuration file handling of these settings in
 Docutils 0.4 and earlier: the right-hand-side needed to be left blank
@@ -195,8 +235,14 @@ Docutils 0.4 and earlier: the right-hand-side needed to be left blank
 
 The bug was fixed with the 0.4.1 release on 2006-11-12.
 
-The "line_length_limit_" is new in Docutils 0.17.
+The "line_length_limit_" setting is new in Docutils 0.17.
 
+Docutils 0.23.1 fixes 3 bugs that allowed to bypass the restrictions of
+the "file_insertion_enabled_" and "raw_enabled_" settings.
+[#image-embedding-bug]_ [#html-raw-bug]_ [#latex-raw-bug]_
+
+Docutils 0.23.2 fixes one more loophole aournd the "raw_enabled_" setting.
+[#html-image-uri-bug]_
 
 Related Documents
 =================
@@ -210,3 +256,4 @@ structure, and syntax), and lists all settings and command-line
 options.
 
 .. _Docutils Runtime Settings: ../api/runtime-settings.html
+.. _document-defined roles: ../ref/rst/directives.html#role

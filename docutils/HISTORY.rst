@@ -90,7 +90,8 @@ Release 1.0b1.dev (unpublished)
 
 * docutils/parsers/rst/__init__.py
 
-  - Update the RFC base URL to the canonical https://www.rfc-editor.org/info/.
+  - Update the RFC base URL to the canonical
+    ``https://www.rfc-editor.org/info/``.
   - New configuration setting "legacy_figure_align".
 
 * docutils/parsers/rst/directives/__init__.py
@@ -272,23 +273,23 @@ Release 0.23.1 (2026-11-26)
 
   - Encode "alt" text if an image is inserted as <video> or <object>.
   - Don't embed images if "file_insertion_enabled" setting is False.
-    Fixes vulnerability reported by Zachariah Mithani.
+    Fixes vulnerability CVE-2026-144965 reported by Zachariah Mithani.
 
 * docutils/writers/html4css1/__init__.py
 
   - Support extension "ogv" for video/ogg files.
   - Encode "alt" text if an image is inserted as <object>.
-    Fixes vulnerability reported by Zachariah Mithani.
+    Fixes vulnerability CVE-2026-144966 reported by Zachariah Mithani.
 
 * docutils/writers/latex2e/__init__.py
 
   - Report error for image URIs containing unbalanced braces, "^^", or "\".
-    Fixes vulnerability reported by Zachariah Mithani.
+    Fixes vulnerability CVE-2026-144963 reported by Zachariah Mithani.
 
 * docutils/writers/odf_odt/__init__.py
 
   - Don't embed images if "file_insertion_enabled" setting is False.
-    Fixes vulnerability reported by Zachariah Mithani.
+    Fixes vulnerability CVE-2026-144965 reported by Zachariah Mithani.
 
 
 Release 0.23 (2026-05-27)

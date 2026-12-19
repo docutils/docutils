@@ -124,10 +124,6 @@ PDF
 Others
 ``````
 
-* `DocBook Writer`_ (only Python 2)
-
-  .. _DocBook Writer: https://docutils.sourceforge.io/sandbox/oliverr/docbook/
-
 * `pickle writer`_ --- "pickle__" the document tree to a binary string.
 
   .. _pickle writer:
@@ -307,10 +303,6 @@ Website Generators
 
   .. _Sphinx: https://www.sphinx-doc.org
 
-* ipsumgenera_ --- static blog generator written in Nim.
-
-  .. _ipsumgenera: https://github.com/dom96/ipsumgenera
-
 * Nikola_ --- static site generator.
 
   .. _nikola:  https://getnikola.com/
@@ -322,10 +314,6 @@ Website Generators
 * rest2web_ --- simple tool for creating web sites with reStructuredText.
 
   .. _rest2web: https://gitlab.com/wavexx/rest2web
-
-* Yozuch_ --- reStructuredText based static blog generator written in Python.
-
-  .. _Yozuch: https://github.com/akrylysov/yozuch
 
 
 Wikis
