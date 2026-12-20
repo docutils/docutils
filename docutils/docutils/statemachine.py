@@ -265,7 +265,7 @@ class StateMachine:
                 else:
                     transitions = None
                 state = self.get_state(next_state)
-        except:  # NoQA: E722 (catchall)
+        except Exception:  # NoQA: E722 (catchall)
             if self.debug:
                 self.error()
             raise
@@ -674,8 +674,8 @@ class State:
         try:
             del self.transitions[name]
             self.transition_order.remove(name)
-        except:  # NoQA: E722 (catchall)
-            raise UnknownTransitionError(name)
+        except Exception as e:  # NoQA: E722 (catchall)
+            raise UnknownTransitionError(name) from e
 
     def make_transition(self, name, next_state=None):
         """
