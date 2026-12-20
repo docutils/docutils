@@ -148,8 +148,8 @@ Release 1.0b1.dev (unpublished)
 
 * docutils/statemachine.py
 
-  - Fix `ViewList.trim_end()` deleting all data.
-    Thanks to Kadir Can Ozden for the report and patch.
+  - Fix `ViewList.trim_end()` deleting all items of the view if the
+    argument is ``0``.  Thanks to Kadir Can Ozden for the report and patch.
 
 * docutils/transforms/__init__.py
 
