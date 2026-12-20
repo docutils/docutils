@@ -33,6 +33,7 @@ Release 1.0b1.dev (unpublished)
   - Remove `TransformSpec.unknown_reference_resolvers`.
     Use transforms (cf. `transforms.references.CitationReferences`).
   - Make `DependencyList.close()` idempotent.
+    Thanks to Kadir Can Ozden for the request.
 
 * docutils/core.py
 
