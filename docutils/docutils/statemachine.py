@@ -1270,8 +1270,10 @@ class ViewList:
         if n > len(self.data):
             raise IndexError("Size of trim too large; can't trim %s items "
                              "from a list of size %s." % (n, len(self.data)))
-        elif n < 0:
+        if n < 0:
             raise IndexError('Trim size must be >= 0.')
+        if n == 0:
+            return  # del l[-0:] == del l[0:], deleting all items!
         del self.data[-n:]
         del self.items[-n:]
 

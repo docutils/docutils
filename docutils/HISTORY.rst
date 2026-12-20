@@ -146,6 +146,11 @@ Release 1.0b1.dev (unpublished)
     obsoleting `references.DanglingReferences` (see below).
   - Do not load `transforms.references.SectionIDs`.
 
+* docutils/statemachine.py
+
+  - Fix `ViewList.trim_end()` deleting all data.
+    Thanks to Kadir Can Ozden for the report and patch.
+
 * docutils/transforms/__init__.py
 
   - Remove `Transformer.unknown_reference_resolvers`.

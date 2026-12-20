@@ -157,6 +157,11 @@ class ViewListTests(unittest.TestCase):
         s.trim_end(1)
         self.assertEqual(a, self.a)
         self.assertEqual(s, a[2:-2])
+        # trim_*(0) is a no-op:
+        s.trim_start(0)
+        self.assertEqual(s, a[2:-2])
+        s.trim_end(0)
+        self.assertEqual(s, a[2:-2])
 
     def test_info(self):
         ab = self.a + self.b
