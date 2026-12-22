@@ -143,8 +143,8 @@ Backwards Compatibility:
 Security Implications:
   How could a malicious user take advantage of this new feature?
 
-  If there are security concerns in relation to the PEP, those concerns
-  should be explicitly written out to make sure reviewers of the PEP are
+  If there are security concerns in relation to the EP, those concerns
+  should be explicitly written out to make sure reviewers of the EP are
   aware of them.
   If applicable, include a suggestion how to update the
   `security documentation`_.
@@ -161,8 +161,8 @@ Reference Implementation:
   Link to any existing implementation and details about its state, e.g.
   proof-of-concept.
 
-  The reference implementation must be completed before any PEP is given
-  status “Final”, but it need not be completed before the PEP is
+  The reference implementation must be completed before any EP is given
+  status “Final”, but it need not be completed before the EP is
   accepted. The final implementation must include test code and
   documentation.
 
@@ -174,7 +174,7 @@ Rejected Ideas:
 
   Those rejected ideas should be recorded along with the reasoning as to
   why they were rejected. This both helps record the thought process
-  behind the final version of the PEP as well as preventing people from
+  behind the final version of the EP as well as preventing people from
   bringing up the same rejected idea again in subsequent discussions.
 
   A brief discussion of rejected ideas should be included in the
@@ -185,7 +185,7 @@ Open Issues:
 
   Those ideas should be recorded so people know that they are being
   thought about but do not have a concrete resolution. This helps make
-  sure all issues required for the PEP to be ready for consideration are
+  sure all issues required for the EP to be ready for consideration are
   complete and reduces people duplicating prior discussion.
 
 References:

@@ -111,7 +111,7 @@ Alternatively, the "raw" directive can be disabled by setting
    image URIs for special characters allowing injection of raw LaTeX
    (CVE-2026-144963).
 
-.. [#html-image-uri-bug] In Docutils < 0.23.2, the HTML5 writer does not
+.. [#html-image-uri-bug] In Docutils < 0.23.2, the HTML5 writer did not
    encode the URI in video fallback links, allowing injection of raw HTML.
 
 
@@ -150,6 +150,12 @@ __ https://sourceforge.net/p/docutils/feature-requests/71/
 
 Securing Docutils
 =================
+
+.. important:: Use Docutils 0.23.2 or newer to profit from the `recent
+   security fixes`__.
+
+   __ `version applicability`_
+
 
 Programmatically Via Application Default Settings
 -------------------------------------------------
@@ -222,27 +228,28 @@ configuration files that overwrite these settings.
 Version Applicability
 =====================
 
-The "file_insertion_enabled_" and "raw_enabled_" settings were added
-to Docutils 0.3.9; previous versions ignore these settings.
+* The "file_insertion_enabled_" and "raw_enabled_" settings were added to
+  Docutils 0.3.9; previous versions ignore these settings.
 
-A bug existed in the configuration file handling of these settings in
-Docutils 0.4 and earlier: the right-hand-side needed to be left blank
-(no values)::
+* A bug existed in the configuration file handling of these settings in
+  Docutils 0.4 and earlier: the right-hand-side needed to be left blank
+  (no values)::
 
        [general]
        file-insertion-enabled:
        raw-enabled:
 
-The bug was fixed with the 0.4.1 release on 2006-11-12.
+  The bug was fixed with the 0.4.1 release on 2006-11-12.
 
-The "line_length_limit_" setting is new in Docutils 0.17.
+* The "line_length_limit_" setting is new in Docutils 0.17.
 
-Docutils 0.23.1 fixes 3 bugs that allowed to bypass the restrictions of
-the "file_insertion_enabled_" and "raw_enabled_" settings.
-[#image-embedding-bug]_ [#html-raw-bug]_ [#latex-raw-bug]_
+* Docutils 0.23.1 fixes 3 bugs that allowed to bypass the restrictions of
+  the "file_insertion_enabled_" and "raw_enabled_" settings.
+  [#image-embedding-bug]_ [#html-raw-bug]_ [#latex-raw-bug]_
 
-Docutils 0.23.2 fixes one more loophole aournd the "raw_enabled_" setting.
-[#html-image-uri-bug]_
+* Docutils 0.23.2 fixes one more loophole aournd the "raw_enabled_"
+  setting. [#html-image-uri-bug]_
+
 
 Related Documents
 =================

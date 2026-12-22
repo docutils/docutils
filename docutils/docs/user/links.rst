@@ -130,6 +130,15 @@ Others
       https://docutils.sourceforge.io/sandbox/blais/pickle_writer/
   __ https://docs.python.org/3/library/pickle.html
 
+* rich-rst_ --- Render reStructuredText with Rich_ directly in the terminal.
+
+  .. _rich-rst: https://github.com/wasi-master/rich-rst
+  .. _Rich: https://rich.readthedocs.io/en/latest/
+
+* `rst_to_md`_ --- a Markdown writer for Docutils.
+
+  .. _rst_to_md: https://github.com/sixty-north/rst_to_md
+
 * rst2confluence__ converts reStructuredText to Confluence__ CMS markup.
 
   __ https://github.com/netresearch/rst2confluence
@@ -138,6 +147,16 @@ Others
 * rst2epub2_ (only Python 2)
 
   .. _rst2epub2: https://github.com/mattharrison/rst2epub2
+
+* rst2txt_ --- export to plain, pretty-printed text.
+
+  .. _rst2txt: https://github.com/stephenfin/rst2txt
+
+.. * docutils-ast-writer_ uses json to export an AST.
+
+     ... but does not document which kind of AST :(
+
+     .. _document-ast-writer: https://github.com/jimo1001/docutils-ast-writer
 
 ----------------------------------------------------------
 
@@ -161,6 +180,11 @@ Tools
 * restview_ --- live preview for reStructuredText documents,
 
   .. _restview: https://mg.pov.lt/restview/
+
+* rst-playground_ --- browser-based reStructuredText playground, built on
+  Pyodide and Docutils.
+
+  .. _rst-playground: https://github.com/waldyrious/rst-playground
 
 
 Editors
@@ -258,11 +282,15 @@ Converters
 Alternative implementations to convert between reStructuredText
 and other formats.
 
-* Pandoc_ --- universal document converter written in Haskell.
-  Can read/write reStructuredText, DocBook, EPUB, HTML, LaTeX,
-  docx, Markdown, ODT, and more.
+* CL-DOCUTILS_ --- rST parser and HTML and LaTeX writers implemented
+  in CommonLisp.
 
-  .. _Pandoc: https://pandoc.org/
+  .. _CL-DOCUTILS: https://github.com/willijar/cl-docutils
+
+* go-docutils_ --- Pure-Go (CGO=0) reStructuredText engine.
+  Work in progress.
+
+  .. _go-docutils: https://github.com/go-docutils
 
 * Laika_ --- Site and E-book Generator and Customizable Text Markup
   Transformer for sbt, Scala and Scala.js.
@@ -279,6 +307,16 @@ and other formats.
   __ https://nim-lang.org/docs/rst.html
   __ http://nim-lang.org/docs/rstast.html
   __ http://nim-lang.org/docs/rstgen.html
+
+* Pandoc_ --- universal document converter written in Haskell.
+  Can read/write reStructuredText, DocBook, EPUB, HTML, LaTeX,
+  docx, Markdown, ODT, and more.
+
+  .. _Pandoc: https://pandoc.org/
+
+* rbst_ --- A Ruby gem providing an interface to Python Docutils.
+
+  .. _rbst: https://github.com/xwmx/rbst
 
 * RST__ --- PHP library to parse reStructuredText documents.
 
@@ -302,6 +340,11 @@ Website Generators
 * Sphinx_ Documentation Generator.
 
   .. _Sphinx: https://www.sphinx-doc.org
+
+* biisan_ --- static site generator for blogs. It converts documents into
+  model objects and renders them with replaceable Jinja templates.
+
+  .. _biisan: https://github.com/tsuyukimakoto/biisan
 
 * Nikola_ --- static site generator.
 

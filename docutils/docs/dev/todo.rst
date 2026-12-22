@@ -2062,6 +2062,9 @@ Unimplemented Transforms
            * full Unicode support.
            * Write to TeX, HTML and plain text.
 
+           The pybtex-docutils_ project defines a new directive to
+           process citations with pybtex.
+
          * `Zotero plain <http://e6h.org/%7Eegh/hg/zotero-plain/>`__
            supports Zotero databases and CSL_ styles with Docutils with an
            ``xcite`` role.
@@ -2078,6 +2081,7 @@ Unimplemented Transforms
 
 .. _CrossTeX: http://www.cs.cornell.edu/people/egs/crosstex/
 .. _Pybtex:   http://pybtex.sourceforge.net/
+.. _pybtex-docutils: https://github.com/mcmtroffaes/pybtex-docutils
 .. _CSL: http://www.citationstyles.org/
 .. _sphinxcontrib-bibtex: http://sphinxcontrib-bibtex.readthedocs.org/
 
